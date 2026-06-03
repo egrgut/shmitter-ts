@@ -6,7 +6,7 @@ interface AvatarProps {
 }
 
 const Avatar = ({size}: AvatarProps) => {
-    const {user, changeAvatar} = useContext(ShmitterContext);
+    const {user, changeAvatar, changeUser} = useContext(ShmitterContext);
 
     return (
         <img
@@ -14,10 +14,18 @@ const Avatar = ({size}: AvatarProps) => {
                 const url = prompt('Enter avatar url');
                 changeAvatar(url);
             }}
+            onContextMenu={(e) => {
+                e.preventDefault();
+                const changeName = prompt('Enter avatar name');
+                changeUser(changeName);
+            }}
             className={`user-avatar ${size ?? ''}`}
             src={user.avatar}
             alt={user.name}
+
+
         />
+
     )
 }
 
